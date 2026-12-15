@@ -36,10 +36,10 @@ Native Dawn product pages retain their real media galleries, variant selection, 
 | --- | --- | --- |
 | `media/Image (15).png` | `assets/m7-hero-{1280,1920,2720}.webp` (31–98 KB) | Watch campaign poster, Watches collection and watch detail |
 | `media/Image (15).png` | `assets/m7-hero-mobile-{640,960,1228}.webp` (28–73 KB, 4:5 crop around the watch) | Phone and portrait-tablet campaign poster |
-| `media/Video.mp4` | `assets/m7-reveal.mp4` | Desktop scroll controlled reveal |
+| `media/Video.mp4` | `assets/m7-reveal.mp4` (re-encoded for scrubbing, 1.4 MB) | Desktop scroll controlled reveal |
 | `media/Image (16).png` | `assets/m7-jewelry-{1280,1920}.webp` (70–127 KB) | Jewelry collection and empty catalog state |
 
-Both PNGs and the MP4 first frame were visually inspected. The watch PNG matches the video opening; the other image shows a gold gemstone bracelet. The MP4 is 1280×720 and 5.056 seconds long. Originals are preserved in `media/`; the WebP derivatives were made with ImageMagick (quality 78–80, 40 dB PSNR against the PNG in the light-shaft gradient).
+Both PNGs and the MP4 first frame were visually inspected. The watch PNG matches the video opening; the other image shows a gold gemstone bracelet. The MP4 is 1280×720, 24 fps and 5.04 seconds long. Originals are preserved in `media/`; the WebP derivatives were made with ImageMagick (quality 78–80, 40 dB PSNR against the PNG in the light-shaft gradient).
 
 The campaign keeps the poster beneath the video until decoded frames are available. Only screens at least 990 px wide with a mouse or trackpad (hover and fine pointer) scrub: scrolling a sticky stage maps directly to video time in either direction, stopping one frame (1/24 s) before the end, using passive scroll listeners, one animation frame update and one seek in flight at a time. No wheel or touch scrolling is intercepted and nothing eases or coasts. Phones, touch screens, reduced motion and Save-Data visitors keep the image and never request the MP4; preference changes are rechecked live. **Pause motion / Resume motion** sits in the campaign's bottom bar from the start; a pause is remembered in that browser, and while paused the MP4 is not downloaded. Adding or removing the scroll track keeps whatever the visitor is looking at in place. A video error or an 8 second timeout returns to the poster and normal scrolling. With JavaScript disabled, the image and native anchor remain functional. Theme editor section loading/removal is supported.
 
@@ -47,7 +47,7 @@ On phones and portrait tablets the headline, text and button sit above the photo
 
 ### Hero film encoding
 
-The current `assets/m7-reveal.mp4` is not yet scrub-ready: one keyframe in 121 frames (every seek decodes from the start, so reverse scrubbing stutters), an unused audio track, and its index at the end of the file. Check any file, or the rendition Shopify actually delivers, with `node scripts/inspect-video.mjs <file.mp4 | https://…mp4>`; re-encode with `ffmpeg -i in.mp4 -an -c:v libx264 -preset slow -crf 20 -g 6 -keyint_min 6 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart out.mp4`. The theme scrubs the largest Shopify MP4 rendition up to 1080p; Shopify re-encodes uploads, so inspect that delivered rendition, and if it is not scrub-ready keep the film as `assets/m7-reveal.mp4`, which is served as is.
+`assets/m7-reveal.mp4` is re-encoded from `media/Video.mp4` for scrubbing: a keyframe every 6 frames, its index at the front (fast start) and no audio track, 1.4 MB instead of 4.4 MB (SSIM 0.994 against the original). The original had one keyframe in 121 frames, so every seek decoded from the start: in Chrome a scroll jump took 57 ms median and 133 ms worst case, and now takes 5 ms and 10 ms. Check any file, or the rendition Shopify actually delivers, with `node scripts/inspect-video.mjs <file.mp4 | https://…mp4>`; encode new films with `ffmpeg -i in.mp4 -an -c:v libx264 -preset slow -crf 20 -g 6 -keyint_min 6 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart out.mp4`. The theme scrubs the largest Shopify MP4 rendition up to 1080p; Shopify re-encodes uploads, so inspect that delivered rendition, and if it is not scrub-ready keep the film as `assets/m7-reveal.mp4`, which is served as is.
 
 ## Shopify connection
 

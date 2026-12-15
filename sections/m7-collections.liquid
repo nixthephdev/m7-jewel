@@ -26,7 +26,7 @@
         {%- if section.settings.watch_image != blank -%}
           {{ section.settings.watch_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 540, 750, 1100, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: watch_alt }}
         {%- else -%}
-          <img src="{{ 'm7-hero.png' | asset_url }}" width="2720" height="1536" loading="lazy" alt="A sculptural watch in polished metal">
+          <img src="{{ 'm7-hero-1280.webp' | asset_url }}" srcset="{{ 'm7-hero-1280.webp' | asset_url }} 1280w, {{ 'm7-hero-1920.webp' | asset_url }} 1920w" sizes="(min-width: 750px) 50vw, 100vw" width="2720" height="1536" loading="lazy" alt="A sculptural watch in polished metal">
         {%- endif -%}
       </div>
       <div class="m7-collection-card__copy">
@@ -39,7 +39,7 @@
         {%- if section.settings.jewelry_image != blank -%}
           {{ section.settings.jewelry_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 540, 750, 1100, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: jewelry_alt }}
         {%- else -%}
-          <img src="{{ 'm7-jewelry.png' | asset_url }}" width="2720" height="1536" loading="lazy" alt="A gold bracelet with green stones on warm ivory">
+          <img src="{{ 'm7-jewelry-1280.webp' | asset_url }}" srcset="{{ 'm7-jewelry-1280.webp' | asset_url }} 1280w, {{ 'm7-jewelry-1920.webp' | asset_url }} 1920w" sizes="(min-width: 750px) 50vw, 100vw" width="2720" height="1536" loading="lazy" alt="A gold bracelet with green stones on warm ivory">
         {%- endif -%}
       </div>
       <div class="m7-collection-card__copy">

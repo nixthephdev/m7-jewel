@@ -1,278 +1,278 @@
 {
-    "valid":  true,
-    "issues":  [
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\quick-order-product-row.liquid",
-                       "check":  "OrphanedSnippet",
-                       "severity":  "warning",
-                       "startRow":  1,
-                       "startColumn":  1,
-                       "endRow":  1,
-                       "endColumn":  2,
-                       "message":  "This snippet is not referenced by any other files"
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\sections\\main-list-collections.liquid",
-                       "check":  "VariableName",
-                       "severity":  "warning",
-                       "startRow":  20,
-                       "startColumn":  12,
-                       "endRow":  20,
-                       "endColumn":  73,
-                       "message":  "The variable \u0027moduloResult\u0027 uses wrong naming format"
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\sections\\main-article.liquid",
-                       "check":  "VariableName",
-                       "severity":  "warning",
-                       "startRow":  102,
-                       "startColumn":  22,
-                       "endRow":  102,
-                       "endColumn":  67,
-                       "message":  "The variable \u0027anchorId\u0027 uses wrong naming format"
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\sections\\main-search.liquid",
-                       "check":  "UnusedAssign",
-                       "severity":  "warning",
-                       "startRow":  273,
-                       "startColumn":  25,
-                       "endRow":  273,
-                       "endColumn":  57,
-                       "message":  "The variable \u0027product_settings\u0027 is assigned but not used"
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\facets.liquid",
-                       "check":  "LiquidComplexity",
-                       "severity":  "warning",
-                       "startRow":  864,
-                       "startColumn":  9,
-                       "endRow":  864,
-                       "endColumn":  64,
-                       "message":  "Liquid complexity is 136, which exceeds the maximum of 120. The decision at line 864 pushed it over the limit. Consider simplifying conditional logic, or moving self-contained decision logic into snippets with the render tag."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\facets.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  8,
-                       "startColumn":  3,
-                       "endRow":  8,
-                       "endColumn":  148,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\sections\\main-product.liquid",
-                       "check":  "UnusedAssign",
-                       "severity":  "warning",
-                       "startRow":  742,
-                       "startColumn":  11,
-                       "endRow":  742,
-                       "endColumn":  52,
-                       "message":  "The variable \u0027seo_media\u0027 is assigned but not used"
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\header-mega-menu.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  4,
-                       "startColumn":  3,
-                       "endRow":  4,
-                       "endColumn":  147,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\header-dropdown-menu.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  4,
-                       "startColumn":  3,
-                       "endRow":  4,
-                       "endColumn":  147,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\header-drawer.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  8,
-                       "startColumn":  3,
-                       "endRow":  8,
-                       "endColumn":  147,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\product-variant-options.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  7,
-                       "startColumn":  3,
-                       "endRow":  7,
-                       "endColumn":  157,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\product-thumbnail.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  16,
-                       "startColumn":  3,
-                       "endRow":  16,
-                       "endColumn":  157,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\layout\\password.liquid",
-                       "check":  "UndefinedObject",
-                       "severity":  "warning",
-                       "startRow":  40,
-                       "startColumn":  36,
-                       "endRow":  40,
-                       "endColumn":  50,
-                       "message":  "Unknown object \u0027scheme_classes\u0027 used."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\layout\\theme.liquid",
-                       "check":  "UndefinedObject",
-                       "severity":  "warning",
-                       "startRow":  82,
-                       "startColumn":  36,
-                       "endRow":  82,
-                       "endColumn":  50,
-                       "message":  "Unknown object \u0027scheme_classes\u0027 used."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\quantity-input.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  5,
-                       "startColumn":  3,
-                       "endRow":  5,
-                       "endColumn":  104,
-                       "message":  "The parameter \u0027variant_id\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\product-media-modal.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  6,
-                       "startColumn":  3,
-                       "endRow":  6,
-                       "endColumn":  174,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\product-variant-picker.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  7,
-                       "startColumn":  3,
-                       "endRow":  7,
-                       "endColumn":  159,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\buy-buttons.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  9,
-                       "startColumn":  3,
-                       "endRow":  9,
-                       "endColumn":  158,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\quick-order-list.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  8,
-                       "startColumn":  3,
-                       "endRow":  8,
-                       "endColumn":  179,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\cart-drawer.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  4,
-                       "startColumn":  3,
-                       "endRow":  4,
-                       "endColumn":  115,
-                       "message":  "The parameter \u0027block\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\product-media-gallery.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  6,
-                       "startColumn":  3,
-                       "endRow":  6,
-                       "endColumn":  174,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\product-media-gallery.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  8,
-                       "startColumn":  3,
-                       "endRow":  8,
-                       "endColumn":  105,
-                       "message":  "The parameter \u0027first_3d_model\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\share-button.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  6,
-                       "startColumn":  3,
-                       "endRow":  6,
-                       "endColumn":  147,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\article-card.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  14,
-                       "startColumn":  3,
-                       "endRow":  14,
-                       "endColumn":  145,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\unit-price.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  6,
-                       "startColumn":  3,
-                       "endRow":  6,
-                       "endColumn":  122,
-                       "message":  "The parameter \u0027hide_accessibility_label\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\card-product.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  19,
-                       "startColumn":  3,
-                       "endRow":  19,
-                       "endColumn":  99,
-                       "message":  "The parameter \u0027block\u0027 is never passed to this snippet."
-                   },
-                   {
-                       "filePath":  "c:\\xampp\\htdocs\\jewel\\snippets\\card-product.liquid",
-                       "check":  "UnusedDocParam",
-                       "severity":  "warning",
-                       "startRow":  20,
-                       "startColumn":  3,
-                       "endRow":  20,
-                       "endColumn":  141,
-                       "message":  "The parameter \u0027section\u0027 is never passed to this snippet."
-                   }
-               ],
-    "errorCount":  0,
-    "warningCount":  27,
-    "infoCount":  0
+  "valid": true,
+  "issues": [
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\quick-order-product-row.liquid",
+      "check": "OrphanedSnippet",
+      "severity": "warning",
+      "startRow": 1,
+      "startColumn": 1,
+      "endRow": 1,
+      "endColumn": 2,
+      "message": "This snippet is not referenced by any other files"
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\sections\\main-list-collections.liquid",
+      "check": "VariableName",
+      "severity": "warning",
+      "startRow": 20,
+      "startColumn": 12,
+      "endRow": 20,
+      "endColumn": 73,
+      "message": "The variable 'moduloResult' uses wrong naming format"
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\sections\\main-article.liquid",
+      "check": "VariableName",
+      "severity": "warning",
+      "startRow": 102,
+      "startColumn": 22,
+      "endRow": 102,
+      "endColumn": 67,
+      "message": "The variable 'anchorId' uses wrong naming format"
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\sections\\main-search.liquid",
+      "check": "UnusedAssign",
+      "severity": "warning",
+      "startRow": 273,
+      "startColumn": 25,
+      "endRow": 273,
+      "endColumn": 57,
+      "message": "The variable 'product_settings' is assigned but not used"
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\facets.liquid",
+      "check": "LiquidComplexity",
+      "severity": "warning",
+      "startRow": 864,
+      "startColumn": 9,
+      "endRow": 864,
+      "endColumn": 64,
+      "message": "Liquid complexity is 136, which exceeds the maximum of 120. The decision at line 864 pushed it over the limit. Consider simplifying conditional logic, or moving self-contained decision logic into snippets with the render tag."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\facets.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 8,
+      "startColumn": 3,
+      "endRow": 8,
+      "endColumn": 148,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\sections\\main-product.liquid",
+      "check": "UnusedAssign",
+      "severity": "warning",
+      "startRow": 742,
+      "startColumn": 11,
+      "endRow": 742,
+      "endColumn": 52,
+      "message": "The variable 'seo_media' is assigned but not used"
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\header-mega-menu.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 4,
+      "startColumn": 3,
+      "endRow": 4,
+      "endColumn": 147,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\header-dropdown-menu.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 4,
+      "startColumn": 3,
+      "endRow": 4,
+      "endColumn": 147,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\header-drawer.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 8,
+      "startColumn": 3,
+      "endRow": 8,
+      "endColumn": 147,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\product-variant-options.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 7,
+      "startColumn": 3,
+      "endRow": 7,
+      "endColumn": 157,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\product-thumbnail.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 16,
+      "startColumn": 3,
+      "endRow": 16,
+      "endColumn": 157,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\layout\\password.liquid",
+      "check": "UndefinedObject",
+      "severity": "warning",
+      "startRow": 40,
+      "startColumn": 36,
+      "endRow": 40,
+      "endColumn": 50,
+      "message": "Unknown object 'scheme_classes' used."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\layout\\theme.liquid",
+      "check": "UndefinedObject",
+      "severity": "warning",
+      "startRow": 82,
+      "startColumn": 36,
+      "endRow": 82,
+      "endColumn": 50,
+      "message": "Unknown object 'scheme_classes' used."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\quantity-input.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 5,
+      "startColumn": 3,
+      "endRow": 5,
+      "endColumn": 104,
+      "message": "The parameter 'variant_id' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\product-media-modal.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 6,
+      "startColumn": 3,
+      "endRow": 6,
+      "endColumn": 174,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\product-variant-picker.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 7,
+      "startColumn": 3,
+      "endRow": 7,
+      "endColumn": 159,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\buy-buttons.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 9,
+      "startColumn": 3,
+      "endRow": 9,
+      "endColumn": 158,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\quick-order-list.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 8,
+      "startColumn": 3,
+      "endRow": 8,
+      "endColumn": 179,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\cart-drawer.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 4,
+      "startColumn": 3,
+      "endRow": 4,
+      "endColumn": 115,
+      "message": "The parameter 'block' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\product-media-gallery.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 6,
+      "startColumn": 3,
+      "endRow": 6,
+      "endColumn": 174,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\product-media-gallery.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 8,
+      "startColumn": 3,
+      "endRow": 8,
+      "endColumn": 105,
+      "message": "The parameter 'first_3d_model' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\share-button.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 6,
+      "startColumn": 3,
+      "endRow": 6,
+      "endColumn": 147,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\article-card.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 14,
+      "startColumn": 3,
+      "endRow": 14,
+      "endColumn": 145,
+      "message": "The parameter 'section' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\unit-price.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 6,
+      "startColumn": 3,
+      "endRow": 6,
+      "endColumn": 122,
+      "message": "The parameter 'hide_accessibility_label' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\card-product.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 19,
+      "startColumn": 3,
+      "endRow": 19,
+      "endColumn": 99,
+      "message": "The parameter 'block' is never passed to this snippet."
+    },
+    {
+      "filePath": "c:\\xampp\\htdocs\\jewel\\snippets\\card-product.liquid",
+      "check": "UnusedDocParam",
+      "severity": "warning",
+      "startRow": 20,
+      "startColumn": 3,
+      "endRow": 20,
+      "endColumn": 141,
+      "message": "The parameter 'section' is never passed to this snippet."
+    }
+  ],
+  "errorCount": 0,
+  "warningCount": 27,
+  "infoCount": 0
 }

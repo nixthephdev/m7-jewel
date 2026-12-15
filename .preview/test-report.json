@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-11T06:47:10.015Z",
+  "testedAt": "2026-12-15T08:03:30.224Z",
   "url": "http://127.0.0.1:9292",
   "scope": "Actual homepage Liquid/CSS/JavaScript and supplied media rendered by the local preview. Commerce tests use explicitly labeled local fixtures and browser storage; they do not test Shopify.",
   "tests": [
@@ -7,7 +7,7 @@
       "name": "Desktop homepage renders supplied assets and editable sections",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 1029,
+      "milliseconds": 921,
       "evidence": {
         "viewport": 1440,
         "content": 1440,
@@ -18,12 +18,12 @@
       "name": "Desktop scroll controls MP4 currentTime and reverses with native scrolling",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 394,
+      "milliseconds": 439,
       "evidence": {
         "duration": 5.056,
-        "travel": 684,
-        "downTime": 3.593614,
-        "reversedTime": 1.00066,
+        "travel": 1080,
+        "downTime": 3.612177,
+        "reversedTime": 1.002866,
         "sticky": {
           "top": 0,
           "position": "sticky"
@@ -34,7 +34,7 @@
       "name": "Desktop Shop the collection jumps directly to product grid and focuses it",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 248,
+      "milliseconds": 86,
       "evidence": {
         "top": 53.765625,
         "focused": true,
@@ -65,14 +65,14 @@
       "name": "No-catalog homepage honestly omits fabricated prices/products",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 237,
+      "milliseconds": 194,
       "evidence": "Empty state visible; unsupplied shipping, returns and contact omitted."
     },
     {
       "name": "Phone homepage shows poster, headline and shop button immediately with no video request",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 836,
+      "milliseconds": 553,
       "evidence": {
         "viewport": 390,
         "videoSrc": null,
@@ -91,9 +91,9 @@
       "name": "Phone shop jump and menu anchor/Escape behavior",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 134,
+      "milliseconds": 130,
       "evidence": {
-        "productTop": 54.234375,
+        "productTop": 54.046875,
         "menuLinks": [
           "Watches",
           "Jewelry",
@@ -107,7 +107,7 @@
       "name": "Reduced-motion desktop does not load or pin the video",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 108,
+      "milliseconds": 107,
       "evidence": {
         "src": null,
         "scrubbable": false,
@@ -119,22 +119,22 @@
       "name": "Missing video preserves supplied poster and working collection jump",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 164,
+      "milliseconds": 158,
       "evidence": {
         "ready": false,
         "videoOpacity": "0",
-        "posterWidth": 2720
+        "posterWidth": 1440
       }
     },
     {
       "name": "Shop button jumps while MP4 is still blocked before readiness",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 160,
+      "milliseconds": 149,
       "evidence": {
         "top": 53.765625,
         "focused": true,
-        "elapsedMilliseconds": 49,
+        "elapsedMilliseconds": 28,
         "videoReady": false
       }
     },
@@ -142,26 +142,160 @@
       "name": "Slow video timeout keeps image and normal scrolling usable",
       "mode": "actual-local-theme",
       "passed": true,
-      "milliseconds": 7879,
+      "milliseconds": 7900,
       "evidence": {
         "ready": false,
-        "posterWidth": 2720,
+        "posterWidth": 1440,
         "videoOpacity": "0",
         "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "Phone and portrait-tablet hero keep the shop button above the photograph, without layout shift",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 1567,
+      "evidence": [
+        {
+          "viewport": "320px",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "375px",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "390px",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "430px",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "320px at 200%",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "375px at 200%",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "390px at 200%",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "430px at 200%",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-640.webp",
+          "imageKB": 28,
+          "cls": 0
+        },
+        {
+          "viewport": "768px",
+          "gapPx": 0,
+          "image": "m7-hero-mobile-960.webp",
+          "imageKB": 51,
+          "cls": 0
+        }
+      ]
+    },
+    {
+      "name": "Fast wheel scrolling issues one seek at a time; Pause motion holds the view, is remembered and Resume restores it",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 1287,
+      "evidence": {
+        "seeks": {
+          "issued": 8,
+          "overlapping": 0
+        },
+        "paused": {
+          "scrubbable": false,
+          "videoShown": false,
+          "stageTop": 0,
+          "toggle": "Resume motion",
+          "remembered": "1"
+        },
+        "reloadedWhilePaused": {
+          "scrubbable": false,
+          "src": null,
+          "toggle": "Resume motion",
+          "videoRequests": 0
+        },
+        "resumed": {
+          "scrubbable": true,
+          "toggle": "Pause motion",
+          "remembered": null
+        }
+      }
+    },
+    {
+      "name": "Wide touch screens and Save-Data visitors keep the poster and never request the MP4",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 381,
+      "evidence": {
+        "touch 1280×800": {
+          "scrubbable": false,
+          "src": null,
+          "toggleHidden": true,
+          "videoRequests": 0
+        },
+        "Save-Data 1440×900": {
+          "scrubbable": false,
+          "src": null,
+          "toggleHidden": true,
+          "videoRequests": 0
+        }
+      }
+    },
+    {
+      "name": "Phone LCP under 2.5 s on emulated midrange Android over slow 4G, cold cache",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 1452,
+      "evidence": {
+        "profile": "Lighthouse mobile: Moto G Power 412×823 at 1.75x, 150 ms RTT, 1.6 Mbps down, 0.75 Mbps up, 4x CPU slowdown, cache disabled",
+        "lcpMs": 852,
+        "lcpElement": "m7-hero-poster",
+        "image": "m7-hero-mobile-960.webp",
+        "imageKB": 51
       }
     },
     {
       "name": "Sample product gallery switches between full photograph and detail crop",
       "mode": "simulated-local-commerce-fixture",
       "passed": true,
-      "milliseconds": 169,
+      "milliseconds": 112,
       "evidence": "Same supplied photograph; full view and detail crop buttons work."
     },
     {
       "name": "Sample variant selection updates price and disables sold-out Add to bag",
       "mode": "simulated-local-commerce-fixture",
       "passed": true,
-      "milliseconds": 57,
+      "milliseconds": 59,
       "evidence": {
         "availableVariantPrice": "$285.00 USD",
         "soldOutVariantPrice": "$295.00 USD",
@@ -172,7 +306,7 @@
       "name": "Sample add to bag and cart quantity controls update count, line total and subtotal",
       "mode": "simulated-local-commerce-fixture",
       "passed": true,
-      "milliseconds": 150,
+      "milliseconds": 130,
       "evidence": {
         "quantityAfterAdd": 2,
         "quantityAfterIncrease": 3,
@@ -190,14 +324,14 @@
       "name": "Sample cart removal returns to empty state",
       "mode": "simulated-local-commerce-fixture",
       "passed": true,
-      "milliseconds": 23,
+      "milliseconds": 24,
       "evidence": "Item removed and subtotal/checkout hidden."
     },
     {
       "name": "Phone sample product and cart fit viewport",
       "mode": "simulated-local-commerce-fixture",
       "passed": true,
-      "milliseconds": 361,
+      "milliseconds": 179,
       "evidence": {
         "viewport": 390,
         "content": 390,
@@ -221,6 +355,8 @@
     ".preview/screenshots/desktop-products.png",
     ".preview/screenshots/mobile-home.png",
     ".preview/screenshots/mobile-home-full.png",
+    ".preview/screenshots/mobile-hero-390.png",
+    ".preview/screenshots/tablet-portrait-768.png",
     ".preview/screenshots/mobile-product.png",
     ".preview/screenshots/mobile-cart.png"
   ],
@@ -232,9 +368,9 @@
     "Merchant policies, contact page, menus and theme-editor save/reload"
   ],
   "summary": {
-    "passed": 18,
+    "passed": 22,
     "failed": 0,
-    "actualThemeChecks": 12,
+    "actualThemeChecks": 16,
     "simulatedCommerceChecks": 6
   }
 }

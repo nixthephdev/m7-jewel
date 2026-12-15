@@ -1,31 +1,58 @@
 {%- liquid
-  assign poster_alt = section.settings.poster.alt | default: 'M7 stainless steel watch with charcoal dial, standing on dark stone'
-  assign hero_poster = 'm7-hero.png' | asset_url
-  if section.settings.poster != blank
-    assign hero_poster = section.settings.poster | image_url: width: 2720
-  endif
+  assign poster = section.settings.poster
+  assign mobile_poster = section.settings.mobile_poster
+  assign poster_alt = poster.alt | default: 'M7 stainless steel watch with charcoal dial, standing on dark stone'
   assign reveal_url = 'm7-reveal.mp4' | asset_url
   if section.settings.video != blank
-    assign reveal_url = section.settings.video.sources | where: 'mime_type', 'video/mp4' | map: 'url' | first
+    assign mp4_sources = section.settings.video.sources | where: 'mime_type', 'video/mp4' | sort: 'height'
+    assign reveal_url = mp4_sources.first.url
+    for source in mp4_sources
+      if source.height <= 1080
+        assign reveal_url = source.url
+      endif
+    endfor
   endif
+  assign hero_style = '--m7-scrub-distance: ' | append: section.settings.scrub_distance | append: 'vh;'
+  if poster.presentation.focal_point != blank
+    assign hero_style = hero_style | append: '--m7-focal: ' | append: poster.presentation.focal_point | append: ';'
+  endif
+  if mobile_poster != blank
+    assign headroom = section.settings.mobile_headroom | divided_by: mobile_poster.aspect_ratio | round: 2
+    assign hero_style = hero_style | append: '--m7-mobile-ratio: ' | append: mobile_poster.aspect_ratio | append: ';--m7-headroom: ' | append: headroom | append: 'vw;'
+  endif
+  assign phone = '(max-width: 749px), (max-width: 989px) and (orientation: portrait)'
 -%}
-<section class="m7-hero" data-watch-reveal data-enable-motion="{{ section.settings.enable_motion }}" aria-labelledby="m7-hero-heading-{{ section.id }}">
+<section class="m7-hero" data-watch-reveal data-enable-motion="{{ section.settings.enable_motion }}" style="{{ hero_style | escape }}" aria-labelledby="m7-hero-heading-{{ section.id }}">
   <div class="m7-hero-stage">
-    <div class="m7-hero-media">
-      <img class="m7-hero-poster" src="{{ hero_poster }}" width="2720" height="1536" alt="{{ poster_alt | escape }}" fetchpriority="high" loading="eager">
-      <video class="m7-hero-video" data-video-src="{{ reveal_url }}" poster="{{ hero_poster }}" preload="none" muted playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-    </div>
-    <div class="m7-hero-shade"></div>
     <div class="m7-hero-copy">
       <p class="m7-eyebrow m7-hero-eyebrow">{{ section.settings.eyebrow | escape }}</p>
       <h1 id="m7-hero-heading-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h1>
       <p class="m7-hero-description">{{ section.settings.description | escape }}</p>
       <a class="m7-button m7-button-light" href="#products" data-shop-jump>{{ section.settings.button_label | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </div>
+    <div class="m7-hero-media">
+      <picture>
+        {%- if mobile_poster != blank -%}
+          <source media="{{ phone }}" srcset="{{ mobile_poster | image_url: width: 640 }} 640w, {{ mobile_poster | image_url: width: 960 }} 960w, {{ mobile_poster | image_url: width: 1280 }} 1280w" sizes="100vw" width="{{ mobile_poster.width }}" height="{{ mobile_poster.height }}">
+        {%- elsif poster == blank -%}
+          <source media="{{ phone }}" srcset="{{ 'm7-hero-mobile-640.webp' | asset_url }} 640w, {{ 'm7-hero-mobile-960.webp' | asset_url }} 960w, {{ 'm7-hero-mobile-1228.webp' | asset_url }} 1228w" sizes="100vw" width="1228" height="1535">
+        {%- endif -%}
+        {%- if poster != blank -%}
+          <img class="m7-hero-poster" src="{{ poster | image_url: width: 1920 }}" srcset="{{ poster | image_url: width: 960 }} 960w, {{ poster | image_url: width: 1440 }} 1440w, {{ poster | image_url: width: 1920 }} 1920w, {{ poster | image_url: width: 2720 }} 2720w" sizes="100vw" width="{{ poster.width }}" height="{{ poster.height }}" alt="{{ poster_alt | escape }}" fetchpriority="high" loading="eager">
+        {%- else -%}
+          <img class="m7-hero-poster" src="{{ 'm7-hero-1920.webp' | asset_url }}" srcset="{{ 'm7-hero-1280.webp' | asset_url }} 1280w, {{ 'm7-hero-1920.webp' | asset_url }} 1920w, {{ 'm7-hero-2720.webp' | asset_url }} 2720w" sizes="100vw" width="2720" height="1536" alt="{{ poster_alt | escape }}" fetchpriority="high" loading="eager">
+        {%- endif -%}
+      </picture>
+      <video class="m7-hero-video" data-video-src="{{ reveal_url }}" preload="none" muted playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="m7-hero-shade"></div>
     <div class="m7-hero-bottom">
       <span class="m7-hero-caption">{{ section.settings.caption | escape }}</span>
       <a class="m7-scroll-cue" href="#collections"><span data-motion-label>Discover the collection</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
-      <span class="m7-hero-number">01 <span>/</span> M7</span>
+      <div class="m7-hero-end">
+        <button type="button" class="m7-motion-toggle" data-motion-toggle hidden>Pause motion</button>
+        <span class="m7-hero-number">01 <span>/</span> M7</span>
+      </div>
     </div>
     <div class="m7-scroll-progress" aria-hidden="true"><span></span></div>
   </div>
@@ -37,8 +64,11 @@
   "class": "m7-hero-section",
   "settings": [
     { "type": "image_picker", "id": "poster", "label": "Opening image", "info": "The supplied watch image is used until you select another." },
-    { "type": "video", "id": "video", "label": "Scroll reveal video", "info": "The supplied MP4 is used until you select another. Match its opening frame to the image." },
+    { "type": "image_picker", "id": "mobile_poster", "label": "Phone image", "info": "Portrait 9:16 recommended, product in the lower half. Used on phones and portrait tablets; without it they get a crop of the opening image." },
+    { "type": "range", "id": "mobile_headroom", "label": "Headline space on phone image", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 40, "info": "How much of the phone image's top is empty background the headline may sit over. Keep it above where the product starts, or set 0 to place the image fully below the headline." },
+    { "type": "video", "id": "video", "label": "Scroll reveal video", "info": "The supplied MP4 is used until you select another. Match its opening frame to the opening image. Silent, 1080p, a keyframe every 6 frames." },
     { "type": "checkbox", "id": "enable_motion", "label": "Enable desktop scroll reveal", "default": true },
+    { "type": "range", "id": "scrub_distance", "label": "Scroll distance for the reveal", "min": 60, "max": 200, "step": 10, "unit": "vh", "default": 120, "info": "Desktop with a mouse or trackpad only." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE ART OF EVERYDAY" },
     { "type": "textarea", "id": "heading", "label": "Headline", "default": "Time,\nin detail." },
     { "type": "text", "id": "description", "label": "Description", "default": "Extraordinary in the everyday. Discover a considered collection of watches and jewelry." },

@@ -20,7 +20,7 @@
     </div>
   {%- else -%}
     <div class="m7-products-empty">
-      <div class="m7-products-empty__image"><img src="{{ 'm7-jewelry.png' | asset_url }}" width="2720" height="1536" alt="Gold bracelet with green stones" loading="lazy"></div>
+      <div class="m7-products-empty__image"><img src="{{ 'm7-jewelry-1280.webp' | asset_url }}" srcset="{{ 'm7-jewelry-1280.webp' | asset_url }} 1280w, {{ 'm7-jewelry-1920.webp' | asset_url }} 1920w" sizes="(min-width: 750px) 55vw, 100vw" width="2720" height="1536" alt="Gold bracelet with green stones" loading="lazy"></div>
       <div class="m7-products-empty__copy"><p class="m7-eyebrow">A CLOSER LOOK</p><h3>The next chapter<br>is taking shape.</h3><p>{{ section.settings.empty_message | escape }}</p></div>
     </div>
     {%- if request.design_mode -%}<p class="m7-editor-note">Choose a collection in this section’s settings. Product photography, prices, options and availability will appear directly from Shopify.</p>{%- endif -%}

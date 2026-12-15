@@ -43,12 +43,12 @@ await test('Desktop homepage renders supplied assets and editable sections', asy
   const response = await desktop.goto(`${base}/?demo=1`, { waitUntil: 'domcontentloaded' });
   assert.equal(response.status(), 200);
   await desktop.locator('.m7-hero-poster').waitFor();
-  await desktop.waitForFunction(() => document.querySelector('.m7-hero-poster').naturalWidth === 2720);
+  await desktop.waitForFunction(() => { const img = document.querySelector('.m7-hero-poster'); return img.complete && img.naturalWidth >= 1440 && /m7-hero-\d+\.webp$/.test(img.currentSrc); });
   assert.match(await desktop.locator('h1').innerText(), /Time,[\s\n]+in detail\./);
   assert.equal(await desktop.locator('#collections').count(), 1);
   assert.equal(await desktop.locator('#products .m7-product-card').count(), 2);
   assert.equal(await desktop.locator('#detail').count(), 1);
-  assert.match(await desktop.locator('.m7-collection-card--jewelry img').getAttribute('src'), /m7-jewelry\.png/);
+  assert.match(await desktop.locator('.m7-collection-card--jewelry img').getAttribute('src'), /m7-jewelry-1280\.webp/);
   const overflow = await noOverflow(desktop); assert(overflow.passed);
   await screenshot(desktop, 'desktop-home');
   return { viewport: '1440×900', ...overflow };
@@ -56,7 +56,7 @@ await test('Desktop homepage renders supplied assets and editable sections', asy
 await test('Desktop scroll controls MP4 currentTime and reverses with native scrolling', async () => {
   await desktop.waitForFunction(() => document.querySelector('[data-watch-reveal]').classList.contains('is-video-ready'), { timeout: 20000 });
   const geometry = await desktop.locator('[data-watch-reveal]').evaluate(root => ({ top: root.getBoundingClientRect().top + scrollY, travel: root.offsetHeight - root.querySelector('.m7-hero-stage').offsetHeight, duration: root.querySelector('video').duration }));
-  assert(geometry.travel > 300); assert(geometry.duration > 1);
+  assert(Math.abs(geometry.travel - 900 * 1.2) <= 2, `scrub distance ${geometry.travel}px, expected 120vh`); assert(geometry.duration > 1);
   await desktop.evaluate(y => scrollTo(0, y), geometry.top + geometry.travel * .72);
   await desktop.waitForFunction(() => { const video = document.querySelector('.m7-hero-video'); return !video.seeking && video.currentTime > video.duration * .6; }, { timeout: 20000 });
   const down = await desktop.locator('video').evaluate(video => video.currentTime);
@@ -134,7 +134,7 @@ await test('Missing video preserves supplied poster and working collection jump'
   await missing.goto(`${base}/?demo=1`, { waitUntil: 'domcontentloaded' });
   await missing.waitForFunction(() => document.querySelector('video').error && document.querySelector('.m7-hero-poster').naturalWidth > 0);
   const state = await missing.locator('[data-watch-reveal]').evaluate(root => ({ ready: root.classList.contains('is-video-ready'), videoOpacity: getComputedStyle(root.querySelector('video')).opacity, posterWidth: root.querySelector('img').naturalWidth }));
-  assert.equal(state.ready, false); assert.equal(state.videoOpacity, '0'); assert.equal(state.posterWidth, 2720);
+  assert.equal(state.ready, false); assert.equal(state.videoOpacity, '0'); assert(state.posterWidth >= 1440);
   await missing.getByRole('link', { name: 'Shop the collection', exact: true }).click();
   assert((await missing.locator('#products').evaluate(node => node.getBoundingClientRect().top)) < 70);
   return state;
@@ -157,8 +157,110 @@ await test('Slow video timeout keeps image and normal scrolling usable', async (
   await slow.waitForFunction(() => document.querySelector('[data-motion-label]').textContent === 'Discover the collection', { timeout: 12000 });
   await slow.evaluate(() => scrollTo(0, 0));
   const state = await slow.locator('[data-watch-reveal]').evaluate(root => ({ ready: root.classList.contains('is-video-ready'), posterWidth: root.querySelector('img').naturalWidth, videoOpacity: getComputedStyle(root.querySelector('video')).opacity, bodyOverflow: getComputedStyle(document.body).overflowY }));
-  assert.equal(state.ready, false); assert.equal(state.videoOpacity, '0'); assert.equal(state.posterWidth, 2720); assert.notEqual(state.bodyOverflow, 'hidden');
+  assert.equal(state.ready, false); assert.equal(state.videoOpacity, '0'); assert(state.posterWidth >= 1440); assert.notEqual(state.bodyOverflow, 'hidden');
   releaseVideo(); return state;
+});
+
+await test('Phone and portrait-tablet hero keep the shop button above the photograph, without layout shift', async () => {
+  const results = [];
+  for (const [width, height, zoom] of [[320, 568, 1], [375, 667, 1], [390, 844, 1], [430, 932, 1], [320, 568, 2], [375, 667, 2], [390, 844, 2], [430, 932, 2], [768, 1024, 1]]) {
+    // 200% zoom is the same page laid out at half the CSS width.
+    const ctx = await context({ viewport: { width: Math.round(width / zoom), height: Math.round(height / zoom) }, deviceScaleFactor: zoom, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(() => { window.__cls = 0; new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__cls += entry.value; }).observe({ type: 'layout-shift', buffered: true }); });
+    const page = await ctx.newPage();
+    await page.goto(base, { waitUntil: 'load' });
+    const state = await page.evaluate(() => {
+      const media = document.querySelector('.m7-hero-media');
+      const img = document.querySelector('.m7-hero-poster');
+      // A portrait phone image may tuck its quiet top (negative margin) under the copy; the product starts below that.
+      const productTop = media.getBoundingClientRect().top - parseFloat(getComputedStyle(media).marginTop);
+      return { ctaBottom: document.querySelector('[data-shop-jump]').getBoundingClientRect().bottom, productTop, image: img.currentSrc.split('/').pop(), imageKB: Math.round((performance.getEntriesByName(img.currentSrc)[0]?.encodedBodySize || 0) / 1024), overflow: document.documentElement.scrollWidth > innerWidth, cls: window.__cls };
+    });
+    const label = `${width}px${zoom > 1 ? ' at 200%' : ''}`;
+    assert(state.ctaBottom <= state.productTop + 0.5, `${label}: button bottom ${state.ctaBottom} overlaps photograph from ${state.productTop}`);
+    assert(/^m7-hero-mobile-\d+\.webp$/.test(state.image), `${label}: expected the phone crop, got ${state.image}`);
+    assert(state.imageKB <= 200, `${label}: phone image ${state.imageKB} KB`);
+    assert(!state.overflow, `${label}: horizontal overflow`);
+    assert(state.cls < 0.01, `${label}: layout shift ${state.cls}`);
+    if (width === 390 && zoom === 1) await screenshot(page, 'mobile-hero-390');
+    if (width === 768) await screenshot(page, 'tablet-portrait-768');
+    results.push({ viewport: label, gapPx: Math.round(state.productTop - state.ctaBottom), image: state.image, imageKB: state.imageKB, cls: +state.cls.toFixed(4) });
+    await ctx.close();
+  }
+  return results;
+});
+
+const motionContext = await context();
+const motion = await motionContext.newPage();
+await motion.addInitScript(() => {
+  // Count seeks issued while another is still in flight: the reveal must coalesce them.
+  const native = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
+  window.__seeks = { issued: 0, overlapping: 0 };
+  Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { configurable: true, get: native.get, set(value) { window.__seeks.issued++; if (this.seeking) window.__seeks.overlapping++; native.set.call(this, value); } });
+});
+await test('Fast wheel scrolling issues one seek at a time; Pause motion holds the view, is remembered and Resume restores it', async () => {
+  await motion.goto(`${base}/?demo=1`, { waitUntil: 'domcontentloaded' });
+  await motion.waitForFunction(() => document.querySelector('[data-watch-reveal]').classList.contains('is-video-ready'), null, { timeout: 20000 });
+  const toggle = motion.locator('[data-motion-toggle]');
+  assert.equal(await toggle.innerText(), 'Pause motion');
+  await motion.mouse.move(700, 400);
+  for (let i = 0; i < 12; i++) await motion.mouse.wheel(0, 120);
+  for (let i = 0; i < 6; i++) await motion.mouse.wheel(0, -120);
+  await motion.waitForFunction(() => !document.querySelector('.m7-hero-video').seeking);
+  const seeks = await motion.evaluate(() => window.__seeks);
+  assert(seeks.issued > 0); assert.equal(seeks.overlapping, 0);
+  const track = await motion.locator('[data-watch-reveal]').evaluate(root => ({ top: root.getBoundingClientRect().top + scrollY, travel: root.offsetHeight - root.querySelector('.m7-hero-stage').offsetHeight }));
+  await motion.evaluate(y => scrollTo(0, y), track.top + track.travel * .5);
+  await toggle.click();
+  await motion.waitForFunction(() => getComputedStyle(document.querySelector('.m7-hero-video')).opacity === '0'); // 0.3 s fade back to the poster
+  const paused = await motion.locator('[data-watch-reveal]').evaluate(root => ({ scrubbable: root.classList.contains('is-scrubbable'), videoShown: root.classList.contains('is-video-ready'), stageTop: Math.round(root.querySelector('.m7-hero-stage').getBoundingClientRect().top), toggle: root.querySelector('[data-motion-toggle]').textContent, remembered: localStorage.getItem('m7-motion-paused') }));
+  assert.equal(paused.scrubbable, false); assert.equal(paused.videoShown, false); assert(Math.abs(paused.stageTop) <= 1, `stage moved to ${paused.stageTop}`); assert.equal(paused.toggle, 'Resume motion'); assert.equal(paused.remembered, '1');
+  let videoRequests = 0; const count = request => { if (request.url().includes('.mp4')) videoRequests++; };
+  motion.on('request', count);
+  await motion.reload({ waitUntil: 'load' });
+  const reloaded = await motion.locator('[data-watch-reveal]').evaluate(root => ({ scrubbable: root.classList.contains('is-scrubbable'), src: root.querySelector('video').getAttribute('src'), toggle: root.querySelector('[data-motion-toggle]').textContent }));
+  assert.equal(reloaded.scrubbable, false); assert.equal(reloaded.src, null); assert.equal(reloaded.toggle, 'Resume motion'); assert.equal(videoRequests, 0);
+  motion.off('request', count);
+  await motion.evaluate(() => scrollTo(0, 0));
+  await toggle.click();
+  await motion.waitForFunction(() => document.querySelector('[data-watch-reveal]').classList.contains('is-video-ready'), null, { timeout: 20000 });
+  const resumed = await motion.locator('[data-watch-reveal]').evaluate(root => ({ scrubbable: root.classList.contains('is-scrubbable'), toggle: root.querySelector('[data-motion-toggle]').textContent, remembered: localStorage.getItem('m7-motion-paused') }));
+  assert.equal(resumed.scrubbable, true); assert.equal(resumed.toggle, 'Pause motion'); assert.equal(resumed.remembered, null);
+  return { seeks, paused, reloadedWhilePaused: { ...reloaded, videoRequests }, resumed };
+});
+
+await test('Wide touch screens and Save-Data visitors keep the poster and never request the MP4', async () => {
+  const results = {};
+  const saveData = () => Object.defineProperty(navigator, 'connection', { value: Object.assign(new EventTarget(), { saveData: true }) });
+  for (const [name, options, init] of [['touch 1280×800', { viewport: { width: 1280, height: 800 }, isMobile: true, hasTouch: true }], ['Save-Data 1440×900', {}, saveData]]) {
+    const ctx = await context(options);
+    if (init) await ctx.addInitScript(init);
+    const page = await ctx.newPage();
+    let videoRequests = 0; page.on('request', request => { if (request.url().includes('.mp4')) videoRequests++; });
+    await page.goto(`${base}/?demo=1`, { waitUntil: 'load' });
+    const state = await page.locator('[data-watch-reveal]').evaluate(root => ({ scrubbable: root.classList.contains('is-scrubbable'), src: root.querySelector('video').getAttribute('src'), toggleHidden: root.querySelector('[data-motion-toggle]').hidden }));
+    assert.equal(state.scrubbable, false, name); assert.equal(state.src, null, name); assert.equal(state.toggleHidden, true, name); assert.equal(videoRequests, 0, name);
+    results[name] = { ...state, videoRequests };
+    await ctx.close();
+  }
+  return results;
+});
+
+await test('Phone LCP under 2.5 s on emulated midrange Android over slow 4G, cold cache', async () => {
+  const ctx = await context({ viewport: { width: 412, height: 823 }, deviceScaleFactor: 1.75, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 0.75e6 / 8 });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.addInitScript(() => { window.__lcp = []; new PerformanceObserver(list => window.__lcp.push(...list.getEntries())).observe({ type: 'largest-contentful-paint', buffered: true }); });
+  await page.goto(base, { waitUntil: 'load', timeout: 60000 });
+  await page.waitForTimeout(500);
+  const result = await page.evaluate(() => { const entry = window.__lcp.at(-1); const img = document.querySelector('.m7-hero-poster'); return { lcpMs: Math.round(entry.startTime), lcpElement: entry.element?.className, image: img.currentSrc.split('/').pop(), imageKB: Math.round((performance.getEntriesByName(img.currentSrc)[0]?.encodedBodySize || 0) / 1024) }; });
+  await ctx.close();
+  assert(result.lcpMs < 2500, `LCP ${result.lcpMs} ms`);
+  return { profile: 'Lighthouse mobile: Moto G Power 412×823 at 1.75x, 150 ms RTT, 1.6 Mbps down, 0.75 Mbps up, 4x CPU slowdown, cache disabled', ...result };
 });
 
 const commerceContext = await context();

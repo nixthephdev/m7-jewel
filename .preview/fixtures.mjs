@@ -4,9 +4,9 @@ export const demoProducts = [
   {
     id: 70001, handle: 'signature-watch', title: 'M7 Signature Watch', type: 'Watch', vendor: 'M7', url: '/preview/product?handle=signature-watch&demo=1',
     description: 'A local sample product using your supplied watch photograph. Sizes, prices, and availability are demonstration values; the live storefront reads these from Shopify.',
-    featured_image: image('/assets/m7-hero.png', 'M7 stainless steel watch on charcoal', 70011),
-    images: [image('/assets/m7-hero.png', 'M7 stainless steel watch on charcoal', 70011)],
-    featured_media: { preview_image: image('/assets/m7-hero.png', 'M7 stainless steel watch on charcoal', 70011) },
+    featured_image: image('/assets/m7-hero-1280.webp', 'M7 stainless steel watch on charcoal', 70011),
+    images: [image('/assets/m7-hero-1280.webp', 'M7 stainless steel watch on charcoal', 70011)],
+    featured_media: { preview_image: image('/assets/m7-hero-1280.webp', 'M7 stainless steel watch on charcoal', 70011) },
     price: 28500, price_min: 28500, price_max: 29500, price_varies: true, compare_at_price: null, available: true,
     options: ['Size'], options_with_values: [{ name: 'Size', values: ['38 mm', '42 mm'] }],
     variants: [
@@ -17,9 +17,9 @@ export const demoProducts = [
   {
     id: 70002, handle: 'gemstone-bracelet', title: 'Gemstone Bracelet', type: 'Jewelry', vendor: 'M7', url: '/preview/product?handle=gemstone-bracelet&demo=1',
     description: 'A local sample product using your supplied gemstone bracelet photograph. Sizes, prices, and availability are demonstration values; the live storefront reads these from Shopify.',
-    featured_image: image('/assets/m7-jewelry.png', 'Gold bracelet set with colorful gemstones on ivory', 70021),
-    images: [image('/assets/m7-jewelry.png', 'Gold bracelet set with colorful gemstones on ivory', 70021)],
-    featured_media: { preview_image: image('/assets/m7-jewelry.png', 'Gold bracelet set with colorful gemstones on ivory', 70021) },
+    featured_image: image('/assets/m7-jewelry-1280.webp', 'Gold bracelet set with colorful gemstones on ivory', 70021),
+    images: [image('/assets/m7-jewelry-1280.webp', 'Gold bracelet set with colorful gemstones on ivory', 70021)],
+    featured_media: { preview_image: image('/assets/m7-jewelry-1280.webp', 'Gold bracelet set with colorful gemstones on ivory', 70021) },
     price: 14500, price_min: 14500, price_max: 14500, price_varies: false, compare_at_price: null, available: true,
     options: ['Size'], options_with_values: [{ name: 'Size', values: ['16 cm', '18 cm'] }],
     variants: [

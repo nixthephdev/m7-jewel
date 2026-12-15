@@ -1,0 +1,13 @@
+.dawn-source/**
+.npm-cache/**
+.preview/**
+node_modules/**
+media/**
+scripts/**
+dist/**
+package.json
+package-lock.json
+README*.md
+LICENSE-DAWN.md
+.claude/**
+M7_Claude_Code_Build_Brief.txt

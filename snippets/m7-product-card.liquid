@@ -1,0 +1,33 @@
+{%- liquid
+  assign card_image = card_product.featured_image
+  assign second_image = card_product.images[1]
+  assign card_alt = card_image.alt | default: card_product.title
+  assign second_alt = second_image.alt | default: card_product.title
+-%}
+<article class="m7-product-card">
+  <a class="m7-product-card__image{% if second_image != blank %} m7-product-card__image--has-secondary{% endif %}" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">
+    {%- if card_image != blank -%}
+      {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240, 360, 540, 750, 900', sizes: '(min-width: 990px) 25vw, 50vw', class: 'm7-product-card__primary', alt: card_alt }}
+      {%- if second_image != blank -%}
+        {{ second_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240, 360, 540, 750, 900', sizes: '(min-width: 990px) 25vw, 50vw', class: 'm7-product-card__secondary', alt: second_alt }}
+      {%- endif -%}
+    {%- else -%}
+      <span class="m7-product-card__no-image">{{ card_product.title | escape }}</span>
+    {%- endif -%}
+    {%- unless card_product.available -%}<span class="m7-product-card__badge">Sold out</span>{%- endunless -%}
+    <span class="m7-product-card__view" aria-hidden="true">Discover <span>↗</span></span>
+  </a>
+  <div class="m7-product-card__details">
+    {%- if card_product.type != blank -%}<p class="m7-product-card__type">{{ card_product.type | escape }}</p>{%- endif -%}
+    <h3><a href="{{ card_product.url }}">{{ card_product.title | escape }}</a></h3>
+    <p class="m7-product-card__price">
+      {%- if card_product.price_varies -%}<span>From </span>{%- endif -%}
+      {{ card_product.price | money_with_currency }}
+      {%- if card_product.compare_at_price > card_product.price -%}<s>{{ card_product.compare_at_price | money_with_currency }}</s>{%- endif -%}
+    </p>
+    {%- unless card_product.has_only_default_variant -%}
+      <p class="m7-product-card__options">{{ card_product.variants.size }} options</p>
+    {%- endunless -%}
+    <a class="m7-product-card__link" href="{{ card_product.url }}">{%- if card_product.available -%}{%- if card_product.has_only_default_variant -%}View details{%- else -%}Choose options{%- endif -%}{%- else -%}View details — sold out{%- endif -%}<span aria-hidden="true"> ↗</span></a>
+  </div>
+</article>

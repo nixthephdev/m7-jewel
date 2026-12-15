@@ -1,0 +1,240 @@
+{
+  "testedAt": "2026-12-11T06:47:10.015Z",
+  "url": "http://127.0.0.1:9292",
+  "scope": "Actual homepage Liquid/CSS/JavaScript and supplied media rendered by the local preview. Commerce tests use explicitly labeled local fixtures and browser storage; they do not test Shopify.",
+  "tests": [
+    {
+      "name": "Desktop homepage renders supplied assets and editable sections",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 1029,
+      "evidence": {
+        "viewport": 1440,
+        "content": 1440,
+        "passed": true
+      }
+    },
+    {
+      "name": "Desktop scroll controls MP4 currentTime and reverses with native scrolling",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 394,
+      "evidence": {
+        "duration": 5.056,
+        "travel": 684,
+        "downTime": 3.593614,
+        "reversedTime": 1.00066,
+        "sticky": {
+          "top": 0,
+          "position": "sticky"
+        }
+      }
+    },
+    {
+      "name": "Desktop Shop the collection jumps directly to product grid and focuses it",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 248,
+      "evidence": {
+        "top": 53.765625,
+        "focused": true,
+        "hash": "#products"
+      }
+    },
+    {
+      "name": "Desktop collection and detail navigation anchors resolve",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 4,
+      "evidence": [
+        {
+          "href": "/?demo=1#collections",
+          "exists": true
+        },
+        {
+          "href": "/?demo=1#jewelry",
+          "exists": true
+        },
+        {
+          "href": "/?demo=1#detail",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "name": "No-catalog homepage honestly omits fabricated prices/products",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 237,
+      "evidence": "Empty state visible; unsupplied shipping, returns and contact omitted."
+    },
+    {
+      "name": "Phone homepage shows poster, headline and shop button immediately with no video request",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 836,
+      "evidence": {
+        "viewport": 390,
+        "videoSrc": null,
+        "scrubbable": false,
+        "button": {
+          "top": 395.3125,
+          "bottom": 442.3125
+        },
+        "posterLoaded": true,
+        "content": 390,
+        "passed": true,
+        "videoRequests": 0
+      }
+    },
+    {
+      "name": "Phone shop jump and menu anchor/Escape behavior",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 134,
+      "evidence": {
+        "productTop": 54.234375,
+        "menuLinks": [
+          "Watches",
+          "Jewelry",
+          "The M7 perspective",
+          "Search"
+        ],
+        "closesAfterLinkAndEscape": true
+      }
+    },
+    {
+      "name": "Reduced-motion desktop does not load or pin the video",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 108,
+      "evidence": {
+        "src": null,
+        "scrubbable": false,
+        "position": "relative",
+        "videoRequests": 0
+      }
+    },
+    {
+      "name": "Missing video preserves supplied poster and working collection jump",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 164,
+      "evidence": {
+        "ready": false,
+        "videoOpacity": "0",
+        "posterWidth": 2720
+      }
+    },
+    {
+      "name": "Shop button jumps while MP4 is still blocked before readiness",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 160,
+      "evidence": {
+        "top": 53.765625,
+        "focused": true,
+        "elapsedMilliseconds": 49,
+        "videoReady": false
+      }
+    },
+    {
+      "name": "Slow video timeout keeps image and normal scrolling usable",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 7879,
+      "evidence": {
+        "ready": false,
+        "posterWidth": 2720,
+        "videoOpacity": "0",
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "Sample product gallery switches between full photograph and detail crop",
+      "mode": "simulated-local-commerce-fixture",
+      "passed": true,
+      "milliseconds": 169,
+      "evidence": "Same supplied photograph; full view and detail crop buttons work."
+    },
+    {
+      "name": "Sample variant selection updates price and disables sold-out Add to bag",
+      "mode": "simulated-local-commerce-fixture",
+      "passed": true,
+      "milliseconds": 57,
+      "evidence": {
+        "availableVariantPrice": "$285.00 USD",
+        "soldOutVariantPrice": "$295.00 USD",
+        "soldOutAddDisabled": true
+      }
+    },
+    {
+      "name": "Sample add to bag and cart quantity controls update count, line total and subtotal",
+      "mode": "simulated-local-commerce-fixture",
+      "passed": true,
+      "milliseconds": 150,
+      "evidence": {
+        "quantityAfterAdd": 2,
+        "quantityAfterIncrease": 3,
+        "subtotalAfterIncrease": "$855.00 USD"
+      }
+    },
+    {
+      "name": "Local checkout is explicitly blocked without creating payment or order",
+      "mode": "simulated-local-commerce-fixture",
+      "passed": true,
+      "milliseconds": 20,
+      "evidence": "Checkout button explains store connection requirement; page does not submit or navigate."
+    },
+    {
+      "name": "Sample cart removal returns to empty state",
+      "mode": "simulated-local-commerce-fixture",
+      "passed": true,
+      "milliseconds": 23,
+      "evidence": "Item removed and subtotal/checkout hidden."
+    },
+    {
+      "name": "Phone sample product and cart fit viewport",
+      "mode": "simulated-local-commerce-fixture",
+      "passed": true,
+      "milliseconds": 361,
+      "evidence": {
+        "viewport": 390,
+        "content": 390,
+        "passed": true
+      }
+    },
+    {
+      "name": "No uncaught browser JavaScript errors",
+      "mode": "actual-local-theme",
+      "passed": true,
+      "milliseconds": 0,
+      "evidence": {
+        "count": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    ".preview/screenshots/desktop-home.png",
+    ".preview/screenshots/desktop-reveal-start.png",
+    ".preview/screenshots/desktop-products.png",
+    ".preview/screenshots/mobile-home.png",
+    ".preview/screenshots/mobile-home-full.png",
+    ".preview/screenshots/mobile-product.png",
+    ".preview/screenshots/mobile-cart.png"
+  ],
+  "needsShopify": [
+    "Real catalog, prices, currency and inventory",
+    "Native Dawn product media gallery and variant selection",
+    "Shopify cart add/change/quantity and error responses",
+    "Native Shopify checkout handoff and payment",
+    "Merchant policies, contact page, menus and theme-editor save/reload"
+  ],
+  "summary": {
+    "passed": 18,
+    "failed": 0,
+    "actualThemeChecks": 12,
+    "simulatedCommerceChecks": 6
+  }
+}

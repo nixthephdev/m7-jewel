@@ -1,0 +1,26 @@
+<section class="m7-preview-shell" data-preview-product>
+  <a class="m7-preview-back" href="/?demo=1#products">← BACK TO THE EDIT</a>
+  <div class="m7-preview-product" style="margin-top:32px">
+    <div class="m7-preview-gallery">
+      <div class="m7-preview-image-wrap"><img class="m7-preview-main-image{% if product.type == 'Watch' %} m7-preview-image-watch{% endif %}" src="{{ product.featured_image.src }}" alt="{{ product.featured_image.alt }}" width="900" height="900" data-preview-main-image></div>
+      <div class="m7-preview-thumbs" aria-label="Product image views"><button type="button" aria-pressed="true" data-preview-gallery="full">Full view</button><button type="button" aria-pressed="false" data-preview-gallery="detail">Detail crop</button></div>
+      <p class="m7-preview-description" style="font-size:11px">Both views use the supplied photograph. A connected Shopify product can have its own full media gallery.</p>
+    </div>
+    <div class="m7-preview-info">
+      <p class="m7-eyebrow">M7 · LOCAL SAMPLE PRODUCT</p>
+      <h1 class="m7-preview-title">{{ product.title }}</h1>
+      <p class="m7-preview-price" data-preview-price>{{ product.price | money_with_currency }}</p>
+      <p class="m7-preview-description">{{ product.description }}</p>
+      <span class="m7-preview-option-label">{{ product.options.first }}</span>
+      <div class="m7-preview-options" role="group" aria-label="{{ product.options.first }}">
+        {% for variant in product.variants %}<button type="button" data-preview-variant="{{ variant.id }}" data-available="{{ variant.available }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ variant.title }}{% unless variant.available %} · Sold out{% endunless %}</button>{% endfor %}
+      </div>
+      <label for="PreviewQuantity">Quantity</label>
+      <div class="m7-preview-quantity" style="margin-top:12px"><button type="button" data-preview-qty="-1" aria-label="Decrease quantity">−</button><input id="PreviewQuantity" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-preview-qty="1" aria-label="Increase quantity">+</button></div>
+      <button class="m7-preview-add" type="button" data-preview-add>Add to preview bag</button>
+      <p class="m7-preview-live" role="status" aria-live="polite" data-preview-product-status></p>
+      <a href="/cart?demo=1" class="m7-preview-back">VIEW PREVIEW BAG →</a>
+    </div>
+  </div>
+  <script type="application/json" data-preview-product-json>{{ product | json }}</script>
+</section>

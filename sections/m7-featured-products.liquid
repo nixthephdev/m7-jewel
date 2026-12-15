@@ -1,0 +1,43 @@
+{%- liquid
+  assign featured_collection = section.settings.collection
+  if featured_collection == blank
+    assign featured_collection = collections.all
+  endif
+-%}
+<section id="products" class="m7-featured m7-section" aria-labelledby="FeaturedHeading-{{ section.id }}" tabindex="-1">
+  <div class="m7-section-heading">
+    <div>
+      <p class="m7-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="FeaturedHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    </div>
+    {%- if featured_collection.products.size > 0 -%}<a class="m7-text-link" href="{{ featured_collection.url }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+  </div>
+  {%- if featured_collection.products.size > 0 -%}
+    <div class="m7-product-grid">
+      {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
+        {% render 'm7-product-card', card_product: product %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="m7-products-empty">
+      <div class="m7-products-empty__image"><img src="{{ 'm7-jewelry.png' | asset_url }}" width="2720" height="1536" alt="Gold bracelet with green stones" loading="lazy"></div>
+      <div class="m7-products-empty__copy"><p class="m7-eyebrow">A CLOSER LOOK</p><h3>The next chapter<br>is taking shape.</h3><p>{{ section.settings.empty_message | escape }}</p></div>
+    </div>
+    {%- if request.design_mode -%}<p class="m7-editor-note">Choose a collection in this section’s settings. Product photography, prices, options and availability will appear directly from Shopify.</p>{%- endif -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "M7 featured products",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE CONSIDERED COLLECTION" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made to be kept." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Uses all products when no collection is selected." },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "link_label", "label": "View collection label", "default": "Explore the collection" },
+    { "type": "text", "id": "empty_message", "label": "Empty collection message", "default": "Our collection will be here soon. In the meantime, discover the details that make M7." }
+  ],
+  "presets": [{ "name": "M7 featured products" }]
+}
+{% endschema %}

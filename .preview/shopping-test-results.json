@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "name": "Sample product gallery image loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Gallery detail crop selection",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Gallery full view restored",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Sold-out sample variant disables add",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Variant price updates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Available sample variant enables add",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Add two sample items",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Preview cart quantity persists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Preview subtotal for quantity two",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Preview quantity increment updates subtotal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Preview quantity decrement updates subtotal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Checkout correctly blocked without Shopify",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cart item removal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No browser script errors in shopping preview",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "note": "Local fixture behavior only. Native Shopify commerce requires a connected store."
+}

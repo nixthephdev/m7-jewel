@@ -1,0 +1,6 @@
+{
+  "name": "M7 header",
+  "type": "header",
+  "sections": {"header":{"type":"m7-header","settings":{"announcement":"A little detail. A lasting impression."}}},
+  "order": ["header"]
+}

@@ -1,0 +1,73 @@
+{%- liquid
+  assign watch_collection = section.settings.watch_collection
+  assign jewelry_collection = section.settings.jewelry_collection
+  if watch_collection == blank
+    assign watch_collection = collections.watches
+  endif
+  if jewelry_collection == blank
+    assign jewelry_collection = collections.jewelry
+  endif
+  assign watch_url = watch_collection.url | default: routes.all_products_collection_url
+  assign jewelry_url = jewelry_collection.url | default: routes.all_products_collection_url
+  assign watch_alt = section.settings.watch_image.alt | default: section.settings.watch_label
+  assign jewelry_alt = section.settings.jewelry_image.alt | default: section.settings.jewelry_label
+-%}
+<section id="collections" class="m7-collections m7-section" aria-labelledby="CollectionsHeading-{{ section.id }}">
+  <div class="m7-section-heading">
+    <div>
+      <p class="m7-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="CollectionsHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <p class="m7-section-intro">{{ section.settings.intro | escape }}</p>
+  </div>
+  <div class="m7-collection-grid">
+    <a class="m7-collection-card m7-collection-card--watches" href="{{ watch_url }}">
+      <div class="m7-collection-card__image">
+        {%- if section.settings.watch_image != blank -%}
+          {{ section.settings.watch_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 540, 750, 1100, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: watch_alt }}
+        {%- else -%}
+          <img src="{{ 'm7-hero.png' | asset_url }}" width="2720" height="1536" loading="lazy" alt="A sculptural watch in polished metal">
+        {%- endif -%}
+      </div>
+      <div class="m7-collection-card__copy">
+        <div><span class="m7-eyebrow">{{ section.settings.watch_caption | escape }}</span><h3>{{ section.settings.watch_label | escape }}</h3></div>
+        <span class="m7-round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </div>
+    </a>
+    <a id="jewelry" class="m7-collection-card m7-collection-card--jewelry" href="{{ jewelry_url }}">
+      <div class="m7-collection-card__image">
+        {%- if section.settings.jewelry_image != blank -%}
+          {{ section.settings.jewelry_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 540, 750, 1100, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: jewelry_alt }}
+        {%- else -%}
+          <img src="{{ 'm7-jewelry.png' | asset_url }}" width="2720" height="1536" loading="lazy" alt="A gold bracelet with green stones on warm ivory">
+        {%- endif -%}
+      </div>
+      <div class="m7-collection-card__copy">
+        <div><span class="m7-eyebrow">{{ section.settings.jewelry_caption | escape }}</span><h3>{{ section.settings.jewelry_label | escape }}</h3></div>
+        <span class="m7-round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </div>
+    </a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "M7 collections",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE M7 EDIT" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Objects of distinction." },
+    { "type": "text", "id": "intro", "label": "Introduction", "default": "Considered pieces. A lasting impression." },
+    { "type": "header", "content": "Watches" },
+    { "type": "collection", "id": "watch_collection", "label": "Collection" },
+    { "type": "image_picker", "id": "watch_image", "label": "Image" },
+    { "type": "text", "id": "watch_label", "label": "Title", "default": "Watches" },
+    { "type": "text", "id": "watch_caption", "label": "Caption", "default": "A MOMENT, MADE YOURS" },
+    { "type": "header", "content": "Jewelry" },
+    { "type": "collection", "id": "jewelry_collection", "label": "Collection" },
+    { "type": "image_picker", "id": "jewelry_image", "label": "Image" },
+    { "type": "text", "id": "jewelry_label", "label": "Title", "default": "Jewelry" },
+    { "type": "text", "id": "jewelry_caption", "label": "Caption", "default": "THE FINISHING TOUCH" }
+  ],
+  "presets": [{ "name": "M7 collections" }]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+<footer class="m7-footer">
+  <div class="m7-footer__top">
+    <a class="m7-footer__logo" href="{{ routes.root_url }}" aria-label="M7 home">M7<span>WATCHES &amp; JEWELRY</span></a>
+    <p class="m7-footer__statement">{{ section.settings.statement | escape }}</p>
+    <nav class="m7-footer__links" aria-label="Footer">
+      {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+      {%- if shop.shipping_policy != blank and shop.shipping_policy.body != blank -%}<a href="{{ shop.shipping_policy.url }}">Shipping</a>{%- endif -%}
+      {%- if shop.refund_policy != blank and shop.refund_policy.body != blank -%}<a href="{{ shop.refund_policy.url }}">Returns</a>{%- endif -%}
+      {%- if section.settings.contact_url != blank -%}<a href="{{ section.settings.contact_url }}">Contact</a>{%- endif -%}
+    </nav>
+  </div>
+  <div class="m7-footer__bottom">
+    <small>&copy; {{ 'now' | date: '%Y' }} M7. {{ section.settings.copyright | escape }}</small>
+    <div class="m7-footer__legal">
+      {%- if shop.privacy_policy != blank and shop.privacy_policy.body != blank -%}<a href="{{ shop.privacy_policy.url }}">Privacy policy</a>{%- endif -%}
+      {%- if shop.terms_of_service != blank and shop.terms_of_service.body != blank -%}<a href="{{ shop.terms_of_service.url }}">Terms of service</a>{%- endif -%}
+      {%- if settings.social_instagram_link != blank -%}<a href="{{ settings.social_instagram_link }}">Instagram <span aria-hidden="true">↗</span></a>{%- endif -%}
+    </div>
+    <a class="m7-footer__back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "M7 footer",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "statement", "label": "Statement", "default": "A little more considered. A little more you." },
+    { "type": "link_list", "id": "menu", "label": "Footer menu" },
+    { "type": "url", "id": "contact_url", "label": "Contact page", "info": "Contact is displayed only when a page is selected." },
+    { "type": "text", "id": "copyright", "label": "Copyright text", "default": "All rights reserved." }
+  ],
+  "presets": [{ "name": "M7 footer" }]
+}
+{% endschema %}

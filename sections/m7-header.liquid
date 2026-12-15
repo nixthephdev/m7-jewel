@@ -1,0 +1,37 @@
+<div class="m7-announcement">{{ section.settings.announcement | escape }}</div>
+<header class="m7-header">
+  <a class="m7-logo" href="{{ routes.root_url }}" aria-label="M7 home">M7<span class="m7-logo-dot">.</span></a>
+  <nav class="m7-nav" aria-label="Main navigation">
+    {%- if section.settings.menu != blank -%}
+      {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.root_url }}#collections">Watches</a>
+      <a href="{{ routes.root_url }}#jewelry">Jewelry</a>
+      <a href="{{ routes.root_url }}#detail">The M7 perspective</a>
+    {%- endif -%}
+  </nav>
+  <div class="m7-header-actions">
+    <a class="m7-icon-link m7-search" href="{{ routes.search_url }}" aria-label="Search the shop"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.5 4.5"/></svg></a>
+    <a class="m7-bag" href="{{ routes.cart_url }}" id="cart-icon-bubble">{% render 'm7-bag-content' %}</a>
+    <details class="m7-mobile-menu">
+      <summary aria-label="Open navigation"><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        {%- if section.settings.menu != blank -%}
+          {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.root_url }}#collections">Watches</a><a href="{{ routes.root_url }}#jewelry">Jewelry</a><a href="{{ routes.root_url }}#detail">The M7 perspective</a>
+        {%- endif -%}
+        <a href="{{ routes.search_url }}">Search</a>
+      </nav>
+    </details>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "M7 header",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement", "default": "A little detail. A lasting impression." },
+    { "type": "link_list", "id": "menu", "label": "Navigation menu" }
+  ]
+}
+{% endschema %}

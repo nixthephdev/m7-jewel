@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+.dawn-source/
+.shopify/
+.preview/*.log
+.preview/*.pid
+dist/
+.env
+.env.*

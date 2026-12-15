@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "campaign": {"type":"m7-hero","settings":{"enable_motion":true,"eyebrow":"THE ART OF EVERYDAY","heading":"Time,\nin detail.","description":"Extraordinary in the everyday. Discover a considered collection of watches and jewelry.","button_label":"Shop the collection","caption":"A QUIET EXPRESSION. AN ENDURING IMPRESSION."}},
+    "collections": {"type":"m7-collections","settings":{"eyebrow":"THE M7 EDIT","heading":"Objects of distinction.","intro":"Considered pieces. A lasting impression.","watch_caption":"A MOMENT, MADE YOURS","watch_label":"Watches","jewelry_caption":"THE FINISHING TOUCH","jewelry_label":"Jewelry"}},
+    "featured": {"type":"m7-featured-products","settings":{"eyebrow":"THE CONSIDERED COLLECTION","heading":"Made to be kept.","products_to_show":4,"link_label":"Explore the collection","empty_message":"Our collection will be here soon. In the meantime, discover the details that make M7."}},
+    "perspective": {"type":"m7-detail","settings":{"eyebrow":"OUR PERSPECTIVE","heading":"It's all in\nthe details.","caption":"A STUDY IN DETAIL / M7","image_alt":"A closer look at M7","text":"<p>The curve of a case. The way a stone catches the light. The quiet confidence of a piece that feels like you.</p><p>We believe the things you choose to wear should mean something. Discover your everyday signature.</p>","link_label":"Discover our story"}}
+  },
+  "order": ["campaign", "collections", "featured", "perspective"]
+}

@@ -1,0 +1,50 @@
+{%- liquid
+  assign poster_alt = section.settings.poster.alt | default: 'M7 stainless steel watch with charcoal dial, standing on dark stone'
+  assign hero_poster = 'm7-hero.png' | asset_url
+  if section.settings.poster != blank
+    assign hero_poster = section.settings.poster | image_url: width: 2720
+  endif
+  assign reveal_url = 'm7-reveal.mp4' | asset_url
+  if section.settings.video != blank
+    assign reveal_url = section.settings.video.sources | where: 'mime_type', 'video/mp4' | map: 'url' | first
+  endif
+-%}
+<section class="m7-hero" data-watch-reveal data-enable-motion="{{ section.settings.enable_motion }}" aria-labelledby="m7-hero-heading-{{ section.id }}">
+  <div class="m7-hero-stage">
+    <div class="m7-hero-media">
+      <img class="m7-hero-poster" src="{{ hero_poster }}" width="2720" height="1536" alt="{{ poster_alt | escape }}" fetchpriority="high" loading="eager">
+      <video class="m7-hero-video" data-video-src="{{ reveal_url }}" poster="{{ hero_poster }}" preload="none" muted playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="m7-hero-shade"></div>
+    <div class="m7-hero-copy">
+      <p class="m7-eyebrow m7-hero-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 id="m7-hero-heading-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      <p class="m7-hero-description">{{ section.settings.description | escape }}</p>
+      <a class="m7-button m7-button-light" href="#products" data-shop-jump>{{ section.settings.button_label | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="m7-hero-bottom">
+      <span class="m7-hero-caption">{{ section.settings.caption | escape }}</span>
+      <a class="m7-scroll-cue" href="#collections"><span data-motion-label>Discover the collection</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
+      <span class="m7-hero-number">01 <span>/</span> M7</span>
+    </div>
+    <div class="m7-scroll-progress" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "M7 watch campaign",
+  "tag": "div",
+  "class": "m7-hero-section",
+  "settings": [
+    { "type": "image_picker", "id": "poster", "label": "Opening image", "info": "The supplied watch image is used until you select another." },
+    { "type": "video", "id": "video", "label": "Scroll reveal video", "info": "The supplied MP4 is used until you select another. Match its opening frame to the image." },
+    { "type": "checkbox", "id": "enable_motion", "label": "Enable desktop scroll reveal", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE ART OF EVERYDAY" },
+    { "type": "textarea", "id": "heading", "label": "Headline", "default": "Time,\nin detail." },
+    { "type": "text", "id": "description", "label": "Description", "default": "Extraordinary in the everyday. Discover a considered collection of watches and jewelry." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the collection" },
+    { "type": "text", "id": "caption", "label": "Bottom caption", "default": "A QUIET EXPRESSION. AN ENDURING IMPRESSION." }
+  ],
+  "presets": [{ "name": "M7 watch campaign" }]
+}
+{% endschema %}

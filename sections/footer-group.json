@@ -1,0 +1,6 @@
+{
+  "name": "M7 footer",
+  "type": "footer",
+  "sections": {"footer":{"type":"m7-footer","settings":{"statement":"A little more considered. A little more you.","copyright":"All rights reserved."}}},
+  "order": ["footer"]
+}
